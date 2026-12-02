@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8e9">
+  <meta name="description" content="A joyful little painting canvas with a disappearing-picture timer.">
+  <title>Puedo Malen</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🎨</span>
+        <div>
+          <h1>Puedo Malen</h1>
+          <p id="tagline">Make a picture before it magically disappears!</p>
+        </div>
+      </div>
+      <div class="settings">
+        <label class="language-setting">
+          <span id="language-label">Language</span>
+          <select id="language" aria-label="Language">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+        <label class="timer-setting" for="duration">
+          <span class="timer-icon" aria-hidden="true">⏳</span>
+          <span><span id="clear-after-label">Clear after</span><br><input id="duration" type="number" min="1" max="3600" value="30" inputmode="numeric"><span id="seconds-label"> sec</span></span>
+        </label>
+      </div>
+    </header>
+
+    <div class="status-row" aria-live="polite">
+      <span id="status">Pick a colour and start painting! The timer begins with your first mark.</span>
+      <span id="countdown"></span>
+    </div>
+
+    <section class="canvas-wrap" aria-label="Painting area">
+      <canvas id="canvas" aria-label="Blank painting canvas"></canvas>
+    </section>
+
+    <section class="toolbar" aria-label="Painting tools">
+      <div class="palette" aria-label="Choose a colour">
+        <button class="swatch" style="--swatch:#ff5d73" data-color="#ff5d73" data-color-key="red" aria-label="Red" aria-pressed="true"></button>
+        <button class="swatch" style="--swatch:#ff9f43" data-color="#ff9f43" data-color-key="orange" aria-label="Orange" aria-pressed="false"></button>
+        <button class="swatch" style="--swatch:#ffd43b" data-color="#ffd43b" data-color-key="yellow" aria-label="Yellow" aria-pressed="false"></button>
+        <button class="swatch" style="--swatch:#55c878" data-color="#55c878" data-color-key="green" aria-label="Green" aria-pressed="false"></button>
+        <button class="swatch" style="--swatch:#46b9e8" data-color="#46b9e8" data-color-key="blue" aria-label="Blue" aria-pressed="false"></button>
+        <button class="swatch" style="--swatch:#7964e8" data-color="#7964e8" data-color-key="purple" aria-label="Purple" aria-pressed="false"></button>
+        <button class="swatch" style="--swatch:#ec6eb7" data-color="#ec6eb7" data-color-key="pink" aria-label="Pink" aria-pressed="false"></button>
+        <button class="swatch" style="--swatch:#4b3b38" data-color="#4b3b38" data-color-key="brown" aria-label="Brown" aria-pressed="false"></button>
+        <label class="custom-color-label" title="Custom colour">
+          <input id="custom-color" type="color" value="#ff5d73" aria-label="Choose any colour">
+        </label>
+      </div>
+
+      <div class="tools-row">
+        <fieldset class="brush-tools">
+          <legend id="tool-label">Tool</legend>
+          <button type="button" class="tool-choice selected" data-tool="brush" aria-pressed="true"><span aria-hidden="true">🖌️</span><span id="brush-label">Brush</span></button>
+          <button type="button" class="tool-choice" data-tool="pencil" aria-pressed="false"><span aria-hidden="true">✏️</span><span id="pencil-label">Pencil</span></button>
+          <button type="button" class="tool-choice" data-tool="airbrush" aria-pressed="false"><span aria-hidden="true">💨</span><span id="airbrush-label">Airbrush</span></button>
+        </fieldset>
+        <label class="size-control" for="brush-size"><span id="size-label">Size</span><input id="brush-size" type="range" min="5" max="48" value="20"></label>
+        <button id="eraser" class="action-button eraser-button" type="button"><span aria-hidden="true">🧽</span><span id="eraser-label">Eraser</span></button>
+        <button id="clear" class="action-button clear-button" type="button"><span aria-hidden="true">✨</span><span id="new-page-label">New page</span></button>
+      </div>
+    </section>
+    <footer id="footer-note">When the timer ends, the picture gently disappears and a fresh page is ready.</footer>
+  </main>
+</body>
+</html>
